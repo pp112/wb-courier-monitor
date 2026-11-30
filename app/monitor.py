@@ -35,8 +35,27 @@ def process(
 def _filter_targets(task_counts: dict[str, int], targets: list[str]) -> dict[str, int]:
     if not targets:
         return task_counts
-    return {
-        addr: qty
-        for addr, qty in task_counts.items()
-        if any(t.lower() in addr.lower() for t in targets)
-    }
+
+    result = {}
+
+    for address, qty in task_counts.items():
+        for target in targets:
+            target_parts = target.lower().split()
+
+            if not target_parts:
+                continue
+
+            street_parts = target_parts[:-1]
+            target_house = target_parts[-1].strip(",")
+
+            address_parts = address.lower().replace(",", " ").split()
+            address_house = address_parts[-1].strip(",")
+
+            if (
+                all(part in address_parts for part in street_parts) 
+                and target_house == address_house
+            ):
+                result[address] = qty
+                break    
+
+    return result

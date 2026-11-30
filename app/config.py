@@ -8,15 +8,13 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).parent.parent
 TARGETS_FILE = BASE_DIR / "targets.txt"
+AUTH_FILE = BASE_DIR / "auth.json"
 
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-WB_URL = os.environ["WB_URL"]
-AUTH_FILE = BASE_DIR / "auth.json"
-WB_HEADERS = json.loads(os.environ["WB_HEADERS"])
 
-POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "30"))
+POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL", "60"))
 
 
 def load_targets() -> list[str]:

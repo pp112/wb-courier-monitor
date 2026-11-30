@@ -3,24 +3,24 @@ from pathlib import Path
 
 from mitmproxy import ctx, http
 
+
 HOST = "courier.wb.ru"
 PATH = "/mobile-api/delivery-api-proxy/api/v2/delivery/find-free-tasks-by-coords"
-CAPTURE_HEADERS = ["Authorization", "x-timestamp", "x-signature", "X-Coordinates"]
 AUTH_FILE = Path(__file__).parent.parent / "auth.json"
 
 _last = None
+
 
 def request(flow: http.HTTPFlow) -> None:
     global _last
 
     req = flow.request
     if req.pretty_host != HOST or not req.path.startswith(PATH):
-        return
-    if not req.get("Authorization", "").startswith("Bearer "):
-        return
+        return  
 
     data = {
-        h: req.headers[h] for h in CAPTURE_HEADERS if h in req.headers
+        "url": req.pretty_url,
+        "headers": {k: v for k, v in req.headers.items()},
     }
     if data == _last:
         return
@@ -30,4 +30,4 @@ def request(flow: http.HTTPFlow) -> None:
     tmp.replace(AUTH_FILE)
 
     _last = data
-    ctx.log.info("Данные авторизации обновлены в auth.json")
+    ctx.log.info("Данные запроса обновлены в auth.json")
