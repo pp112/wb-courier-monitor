@@ -6,13 +6,9 @@ ENV PYTHONUNBUFFERED=1
 FROM base AS mitmproxy
 RUN pip install --no-cache-dir mitmproxy
 
-COPY app/mitm_addon.py app/mitm_addon.py
+COPY app/mitm_addon.py app/proxy_supervisor.py app/
 
-CMD ["mitmdump", "-s", "app/mitm_addon.py", \
-     "--allow-hosts", "^courier\\.wb\\.ru", \
-     "--listen-port", "8080", \
-     "--set", "confdir=/app/data/mitmproxy", \
-     "--save-stream-file", "/app/data/wb_traffic_dump"]
+CMD ["python", "app/proxy_supervisor.py"]
 
 
 FROM base AS monitor

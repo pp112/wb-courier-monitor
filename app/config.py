@@ -9,6 +9,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).parent.parent
 TARGETS_FILE = BASE_DIR / "data" / "targets.txt"
 AUTH_FILE = BASE_DIR / "data" / "auth.json"
+PROXY_FLAG = BASE_DIR / "data" / "proxy.on"
 
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
