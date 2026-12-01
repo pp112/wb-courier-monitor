@@ -1,4 +1,7 @@
+import base64
+import json
 import logging
+import time
 
 import requests
 
@@ -36,6 +39,10 @@ def _request_tasks() -> list[dict]:
         raise AuthError("Данных авторизации нет. Зайдите в приложение.")
     if auth == _rejected_auth:
         raise AuthError("Данные авторизации устарели. Зайдите в приложение.")
+
+    exp = _get_token_exp(auth)
+    if exp is not None and exp < time.time():
+        raise AuthError("Токен истёк. Зайдите в приложение.")
     
     r = requests.get(url=auth["url"], headers=auth["headers"], timeout=10)
     if r.status_code in (401, 403):
@@ -45,3 +52,17 @@ def _request_tasks() -> list[dict]:
 
     log.info("Запрос к API WB выполнен успешно.")
     return r.json()
+
+
+def _get_token_exp(auth: dict) -> int | None:
+    """exp (timestamp) из JWT-токена или None, если токен не JWT / поля exp нет."""
+    header = next(
+        (v for k, v in auth["headers"].items if k.lower() == "authorization"), ""
+    )
+    parts = header.removeprefix("Bearer ").strip().split(".")
+    if len(parts) != 3:
+        return None
+    
+    payload = parts[1] + "=" * (-len(parts[1]) % 4)
+    decode_payload = json.loads(base64.urlsafe_b64decode(payload))
+    return int(decode_payload["exp"])
