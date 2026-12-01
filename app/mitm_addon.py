@@ -6,7 +6,7 @@ from mitmproxy import ctx, http
 
 HOST = "courier.wb.ru"
 PATH = "/mobile-api/delivery-api-proxy/api/v2/delivery/find-free-tasks-by-coords"
-AUTH_FILE = Path(__file__).parent.parent / "auth.json"
+AUTH_FILE = Path(__file__).parent.parent / "data" / "auth.json"
 
 _last = None
 
@@ -25,6 +25,7 @@ def request(flow: http.HTTPFlow) -> None:
     if data == _last:
         return
 
+    AUTH_FILE.parent.mkdir(exist_ok=True)
     tmp = AUTH_FILE.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=4, ensure_ascii=False), encoding="utf-8")
     tmp.replace(AUTH_FILE)

@@ -1,0 +1,19 @@
+services:
+  mitmproxy:
+    build:
+      context: .
+      target: mitmproxy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  monitor:
+    build:
+      context: .
+      target: monitor
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

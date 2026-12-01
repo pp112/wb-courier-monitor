@@ -15,7 +15,6 @@ def process(
     current = _filter_targets(tasks_count, config.load_targets())
     
     if previous is None:
-        notifier.send(f"Мониторинг запущен. ПВЗ с заказами сейчас: {len(current)}")
         return current
 
     lines = []
