@@ -14,11 +14,11 @@ FLAG = Path(__file__).parent.parent / "data" / "proxy.on"
 
 MITMDUMP_CMD = [
     "mitmdump", 
-    "-s", "app/mitm_addon.py",
+    "-s", "proxy/mitm_addon.py",
     "--allow-hosts", r"^courier\.wb\.ru",
     "--listen-port", "8080",
-    "--set", "confdir=/app/data/mitmproxy",
-    "--save-stream-file", "/app/data/wb_traffic_dump"
+    "--set", f"confdir={FLAG.parent / 'mitmproxy'}",
+    "--save-stream-file", f"{FLAG.parent / 'wb_traffic_dump'}"
 ]
 
 proc = None

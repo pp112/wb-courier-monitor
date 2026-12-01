@@ -6,9 +6,9 @@ ENV PYTHONUNBUFFERED=1
 FROM base AS mitmproxy
 RUN pip install --no-cache-dir mitmproxy
 
-COPY app/mitm_addon.py app/proxy_supervisor.py app/
+COPY proxy/ proxy/
 
-CMD ["python", "app/proxy_supervisor.py"]
+CMD ["python", "proxy/proxy_supervisor.py"]
 
 
 FROM base AS monitor

@@ -57,7 +57,7 @@ def _request_tasks() -> list[dict]:
 def _get_token_exp(auth: dict) -> int | None:
     """exp (timestamp) из JWT-токена или None, если токен не JWT / поля exp нет."""
     header = next(
-        (v for k, v in auth["headers"].items if k.lower() == "authorization"), ""
+        (v for k, v in auth["headers"].items() if k.lower() == "authorization"), ""
     )
     parts = header.removeprefix("Bearer ").strip().split(".")
     if len(parts) != 3:
